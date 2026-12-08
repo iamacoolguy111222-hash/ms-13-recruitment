@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS13 | Recruitment Assessment</title>
+<style>
+:root{color-scheme:dark;--bg:#090c12;--panel:rgba(27,32,44,.78);--line:rgba(255,255,255,.10);--muted:#9ba4b5;--red:#c84655;--white:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--white);background:radial-gradient(ellipse at 15% 0%,#34202b 0,transparent 38%),radial-gradient(ellipse at 100% 25%,#19283a 0,transparent 34%),var(--bg);padding:32px 16px}
+main{max-width:760px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin-bottom:25px}.mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#d34e5e,#741d2b);display:grid;place-items:center;font-weight:900;letter-spacing:1px;box-shadow:0 8px 30px #a42d3b44}.eyebrow{font-size:11px;letter-spacing:2px;color:#e17a86;font-weight:800}.brand{font-size:19px;font-weight:800}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin:16px 0;backdrop-filter:blur(18px);box-shadow:0 16px 50px #0005}.hero{padding:30px}.hero h1{font-size:clamp(25px,5vw,36px);margin:8px 0}.sub,.hint{color:var(--muted);line-height:1.55}.section-title{font-size:15px;font-weight:800;margin:0 0 18px;letter-spacing:.3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label.field{display:block;font-size:12px;color:#c6ccda;margin-bottom:7px}input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px;background:#0c111b;color:var(--white);font:inherit;outline:none}input:focus,textarea:focus{border-color:#c84655}textarea{min-height:100px;resize:vertical}.rating{border:1px solid var(--line);background:#111722;border-radius:14px;padding:16px;margin:12px 0}.rating-head{display:flex;justify-content:space-between;gap:12px}.rating h3{font-size:15px;margin:0 0 5px}.rating p{font-size:12px;color:var(--muted);margin:0}.score{color:#f08b96;font-weight:800;white-space:nowrap}.choices{display:flex;gap:8px;margin-top:15px}.choices label{flex:1;cursor:pointer}.choices input{position:absolute;opacity:0}.choices span{display:grid;place-items:center;padding:10px 0;border:1px solid var(--line);border-radius:9px;background:#1a2130;color:#cbd2df;font-weight:700}.choices input:checked+span{background:#702b38;border-color:#df6876;color:white}.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:7px}.submit{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#b83749,#df5968);color:white;font-size:15px;font-weight:800;cursor:pointer}.notice{font-size:12px;color:var(--muted);line-height:1.5}.required{color:#ed8994}.hidden{display:none}.done{border-color:#397d62}.done h2{margin-top:0}.footer{text-align:center;color:#737e91;font-size:11px;padding:18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:18px}.hero{padding:23px}.choices{gap:5px}.choices span{padding:10px 0}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="mark">13</div><div><div class="eyebrow">EU CLAN • ROB RUN</div><div class="brand">MS13 [MSEU]</div></div></header>
+<section class="panel hero"><div class="eyebrow">RECRUITMENT</div><h1>Applicant Assessment</h1><p class="sub">Complete every section honestly. Your answers will be reviewed by the MS13 recruitment team. Scores and the final decision are kept private.</p></section>
+<form id="assessment">
+<section class="panel">
+<h2 class="section-title">01 / Applicant details</h2>
+<div class="grid">
+<div><label class="field" for="username">ROB RUN username <span class="required">*</span></label><input id="username" name="username" type="text" required placeholder="Your in-game username"></div>
+<div><label class="field" for="discord">Discord username <span class="required">*</span></label><input id="discord" name="discord" type="text" required placeholder="Your Discord username"></div>
+<div><label class="field" for="hours">ROB RUN hours <span class="required">*</span></label><input id="hours" name="hours" type="number" min="0" required placeholder="e.g. 250"></div>
+<div><label class="field" for="group">Do you usually play with a group?</label><input id="group" name="group" type="text" placeholder="Solo, duo, trio, etc."></div>
+</div>
+</section>
+<section class="panel">
+<h2 class="section-title">02 / Experience & teamwork</h2>
+<p class="hint">Choose one answer for each category. Be honest; recruiters may ask follow-up questions.</p>
+<div class="rating"><div class="rating-head"><div><h3>PvP experience</h3><p>Combat experience, decision-making and confidence in fights.</p></div><div class="score" id="v-pvp">Not selected</div></div><div class="choices" data-name="pvp"></div><div class="scale"><span>Limited</span><span>Excellent</span></div></div>
+<div class="rating"><div class="rating-head"><div><h3>Teamwork</h3><p>Following calls, supporting teammates and working as a unit.</p></div><div class="score" id="v-team">Not selected</div></div><div class="choices" data-name="team"></div><div class="scale"><span>Limited</span><span>Excellent</span></div></div>
+<div class="rating"><div class="rating-head"><div><h3>Communication</h3><p>Clear callouts, listening and keeping comms useful.</p></div><div class="score" id="v-comms">Not selected</div></div><div class="choices" data-name="comms"></div><div class="scale"><span>Limited</span><span>Excellent</span></div></div>
+<div class="rating"><div class="rating-head"><div><h3>Activity & reliability</h3><p>Consistency, availability and commitment to the clan.</p></div><div class="score" id="v-activity">Not selected</div></div><div class="choices" data-name="activity"></div><div class="scale"><span>Limited</span><span>Excellent</span></div></div>
+</section>
+<section class="panel">
+<h2 class="section-title">03 / Short-answer questions</h2>
+<label class="field" for="q1">Describe your previous PvP or clan experience. <span class="required">*</span></label><textarea id="q1" name="experience" required placeholder="Games, clans, roles or experience in fights..."></textarea>
+<br><br>
+<label class="field" for="q2">During an online raid with MS13, how would you communicate with your team, follow the plan and respond if things changed? <span class="required">*</span></label><textarea id="q2" name="scenario" required placeholder="Explain how you would coordinate with the team and adapt during the raid..."></textarea>
+<br><br>
+<label class="field" for="q3">What makes you a good fit for MS13? <span class="required">*</span></label><textarea id="q3" name="fit" required placeholder="Tell us what you would bring to the team..."></textarea>
+</section>
+<section class="panel">
+<h2 class="section-title">04 / Submit</h2>
+<p class="notice">By submitting, you confirm that the information above is accurate. Your responses are intended for MS13 recruitment review.</p>
+<button class="submit" type="submit">Prepare my assessment</button>
+<p class="notice" style="margin-bottom:0">This preview does not transmit or store submissions online yet. The completed response will be formatted for you to copy and send to your recruiter.</p>
+</section>
+</form>
+<section id="result" class="panel done hidden" aria-live="polite"><div class="eyebrow">ASSESSMENT COMPLETED</div><h2>Your answers are ready</h2><p class="sub">Copy the response below and send it in your private recruitment channel.</p><textarea id="output" readonly></textarea><button class="submit" id="copy" type="button" style="margin-top:12px">Copy answers</button></section>
+<div class="footer">MS13 [MSEU] • Recruitment assessment</div>
+</main>
+<script>
+const descriptions={1:"Very limited",2:"Developing",3:"Competent",4:"Strong",5:"Excellent"};
+document.querySelectorAll(".choices").forEach(group=>{
+ const name=group.dataset.name;
+ for(let n=1;n<=5;n++){
+  const label=document.createElement("label");
+  label.innerHTML=`<input type="radio" name="${name}" value="${n}" required><span>${n}</span>`;
+  group.appendChild(label);
+ }
+});
+const ids={pvp:"v-pvp",team:"v-team",comms:"v-comms",activity:"v-activity"};
+document.querySelectorAll('input[type="radio"]').forEach(r=>r.addEventListener("change",()=>{
+ document.getElementById(ids[r.name]).textContent=`${r.value}/5 · ${descriptions[r.value]}`;
+}));
+document.getElementById("assessment").addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=new FormData(e.target);
+ const fields=[["PvP experience","pvp"],["Teamwork","team"],["Communication","comms"],["Activity & reliability","activity"]];
+ const scores=fields.map(([label,key])=>`${label}: ${f.get(key)}/5`);
+ const total=fields.reduce((sum,[,key])=>sum+Number(f.get(key)),0);
+ const text=[
+ "MS13 [MSEU] — APPLICANT ASSESSMENT",
+ `ROB RUN username: ${f.get("username")}`,
+ `Discord username: ${f.get("discord")}`,
+ `ROB RUN hours: ${f.get("hours")}`,
+ `Usual group: ${f.get("group")||"Not provided"}`,
+ "",...scores,`Applicant self-rating total: ${total}/20`,"",
+ "Previous PvP or clan experience:",f.get("experience"),"",
+ "Online raid scenario:",f.get("scenario"),"",
+ "Why MS13:",f.get("fit")
+ ].join("\n");
+ document.getElementById("output").value=text;
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const b=document.getElementById("copy");
+ try{await navigator.clipboard.writeText(document.getElementById("output").value);b.textContent="Copied!";}catch(e){document.getElementById("output").select();b.textContent="Select and copy the text above";}
+});
+</script>
+</body>
+</html>
